@@ -130,7 +130,7 @@
       <li><a href="research.html">${CL.ASSESS ? "Data and model" : "Data and sources"}</a></li><li><a href="research.html#studies">Published studies</a></li>${CL.ASSESS ? '<li><a href="check.html">Model check</a></li>' : ""}</ul></div>
   </div>
   <div class="foot-word" aria-hidden="true">CLAST</div>
-  <div class="foot-base"><span>CIRCRETE-AI research project, 2026</span></div>
+  <div class="foot-base"><span>Santosh Rahul Anupozu · SIMs Lab, Georgia Tech</span><span>CIRCRETE-AI research project, 2026</span></div>
 </div></footer>`;
   }
 
