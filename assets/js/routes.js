@@ -79,7 +79,7 @@
           : st === "borderline" ? `The prediction (${fmt(p, 1)} MPa) reaches the target, but the low end of the range (${fmt(low, 1)} MPa) does not.`
           : `${fmt(p, 1)} MPa is predicted, below the ${fmt(target, 1)} MPa target.`]);
     } else {
-      C.push(["C1", "none", "Strength", NT, `target ${fmt(T, 0)} psi`, "No strength result yet. Enter a 28-day trial batch (ASTM C39), or predict the strength in Assess."]);
+      C.push(["C1", "none", "Strength", NT, `target ${fmt(T, 0)} psi`, "No strength result yet. Enter a 28-day trial batch (ASTM C39)" + (CL.ASSESS ? ", or predict the strength in Assess." : ".")]);
     }
     if (rca) {
       // US limit only (FHWA: "less than 10 percent"). Non-US levels are not thresholds.

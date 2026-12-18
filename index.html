@@ -7,7 +7,7 @@
 <title>CLAST · What can your concrete become?</title>
 <meta name="description" content="CLAST estimates how strong recycled-aggregate concrete will be, where recycled concrete aggregate can go, and what it costs against quarried stone.">
 <link rel="icon" href="assets/brand/clast_mark_light.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
+<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||'light')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/clast.css">
@@ -29,13 +29,13 @@
         <p class="lede reveal d2">Tell CLAST what you have and what you need. It estimates how strong your recycled-aggregate concrete will be,
           where the material can go, and what it costs against quarried stone, before anything is batched or hauled.</p>
         <div class="cta reveal d3">
-          <a class="btn" href="assess.html">Assess your material <i data-icon="arrow"></i></a>
+          <a class="btn" href="assess.html" data-assess>Assess your material <i data-icon="arrow"></i></a>
           <a class="btn ghost" href="#how">How it works</a>
         </div>
         <div class="roles reveal d3"><a href="contractor.html"><b>I have material</b>Log batches and their tests</a><a href="market.html"><b>I need material</b>Find tested batches</a></div>
       </div>
 
-      <div class="demo card reveal d2" aria-label="Live example">
+      <div class="demo card reveal d2" aria-label="Live example" data-assess>
         <div class="demo-top">
           <span class="card-label" style="margin:0"><span class="live"></span>Live example</span>
           <span class="mono muted demo-mix" id="demo-mix"></span>
@@ -122,7 +122,7 @@
           <a class="link" href="market.html">Find tested material <i data-icon="arrow"></i></a></article>
         <article class="card pad lift reveal d2"><div class="who-ico"><i data-icon="road"></i></div><h3>DOTs and owners</h3>
           <p class="muted">Screen reuse routes against specifications and compare energy and cost with quarried stone at real haul distances.</p>
-          <a class="link" href="assess.html#cost">Compare costs <i data-icon="arrow"></i></a></article>
+          <a class="link" href="assess.html#cost" data-assess>Compare costs <i data-icon="arrow"></i></a></article>
       </div>
     </div>
   </section>
@@ -148,7 +148,7 @@
         <h2>Know what your concrete can become before it leaves the yard.</h2>
         <p>Nothing you enter leaves your browser.</p>
       </div>
-      <a class="btn" href="assess.html">Assess your material <i data-icon="arrow"></i></a>
+      <a class="btn" href="assess.html" data-assess>Assess your material <i data-icon="arrow"></i></a>
     </div>
   </section>
 </main>

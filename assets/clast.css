@@ -425,3 +425,6 @@ dl.kv dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--grid); colo
   .card::after { display: none; }
 }
 .print-only { display: none; }
+
+/* Assess switch (CL.ASSESS in core.js): anything marked data-assess shows only when Assess is offered. */
+html:not(.assess-on) [data-assess] { display: none !important; }

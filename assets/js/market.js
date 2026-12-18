@@ -61,7 +61,7 @@
         <div class="pp">${ring(reqDone, req.length)}<span class="pp-t"><b>Tests on file</b>${reqDone} of ${req.length} required${reports ? ` · ${reports} ${reports === 1 ? "report" : "reports"}` : ""}</span></div>
         <div class="mc-btns">
           <button type="button" class="btn sm ink" data-pass="${esc(b.id)}">${icon("shield")}Test passport</button>
-          ${noStrength ? `<a class="btn sm ghost" href="${B.assessURL(b, { t: S.t, r: S.r })}">${icon("sliders")}Check my mix</a>` : `<button type="button" class="btn sm ghost" data-ask="${esc(b.id)}">Ask the yard</button>`}
+          ${noStrength && CL.ASSESS ? `<a class="btn sm ghost" href="${B.assessURL(b, { t: S.t, r: S.r })}">${icon("sliders")}Check my mix</a>` : `<button type="button" class="btn sm ghost" data-ask="${esc(b.id)}">Ask the yard</button>`}
         </div>
       </div>
     </article>`;
@@ -110,7 +110,7 @@
       ${left.length ? `<h4 class="dh2">Still to ask for</h4><ul class="ticks hot ask">${left.map((t) => `<li>${esc(t.n)}${t.need === "opt" ? ' <span class="muted">(if needed)</span>' : ""}<code>${esc(t.code)}</code></li>`).join("")}</ul>` : ""}
       ${proj.length ? `<h4 class="dh2">For your project</h4><ul class="ticks ask">${proj.map((t) => `<li>${esc(t.n)}: ${esc(t.why.toLowerCase())}<code>${esc(t.code)}</code></li>`).join("")}</ul>` : ""}
       <div class="dr-btns"><button type="button" class="btn sm" id="pp-ask">Ask the yard</button><button type="button" class="btn sm ghost" id="pp-dl">${icon("download")}Download passport</button>
-        ${S.use === "concrete" ? `<a class="btn sm ghost" href="${B.assessURL(b, { t: S.t, r: S.r })}">${icon("sliders")}Check my mix in Assess</a>` : ""}</div>`);
+        ${S.use === "concrete" && CL.ASSESS ? `<a class="btn sm ghost" href="${B.assessURL(b, { t: S.t, r: S.r })}">${icon("sliders")}Check my mix in Assess</a>` : ""}</div>`);
     $("#pp-ask").addEventListener("click", () => ask(b.id));
     $("#pp-dl").addEventListener("click", () => {
       const out = { lot: b.id, product: B.PRODUCTS[b.product].n, supplier: b.yard, source: B.SOURCES[b.src], quantity_t: b.qty, produced: b.produced,

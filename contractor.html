@@ -7,7 +7,7 @@
 <title>Contractor workspace · CLAST</title>
 <meta name="description" content="Log recycled concrete batches, add the lab results you already have, and see which reuse each batch qualifies for before you list it for customers.">
 <link rel="icon" href="assets/brand/clast_mark_light.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
+<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||'light')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/clast.css">
@@ -40,7 +40,7 @@
       <aside class="ws-list" aria-labelledby="h-bl">
         <div class="bl-head"><h2 id="h-bl">Batches</h2><button type="button" class="btn sm" id="bl-new"><i data-icon="plus"></i>New batch</button></div>
         <div class="bl" id="bl"></div>
-        <a class="bl-assess" href="assess.html"><i data-icon="sliders"></i><span><b>Start from Assess</b>Predict the strength first, then save it as a batch.</span></a>
+        <a class="bl-assess" href="assess.html" data-assess><i data-icon="sliders"></i><span><b>Start from Assess</b>Predict the strength first, then save it as a batch.</span></a>
       </aside>
       <section class="ws-detail" id="ws-detail" aria-live="polite"></section>
     </div>

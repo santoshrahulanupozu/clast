@@ -47,7 +47,7 @@
         <span class="bl-prod">${esc(B.PRODUCTS[b.product].n)} · ${fmt(b.qty, 0)} t</span>
         <span class="bl-foot"><span class="bl-route ${LV[lv]}"><i></i>${RT.NAMES[k]} · ${lv === "open" ? RT.pill(R[k])[2] : LVTXT[lv]}</span><span class="muted">${nResults(b)} results</span></span>
       </button>`;
-    }).join("") : `<p class="muted" style="padding:16px">No batches yet. Add one, or save one from Assess.</p>`;
+    }).join("") : `<p class="muted" style="padding:16px">No batches yet. Add one${CL.ASSESS ? ", or save one from Assess" : ""}.</p>`;
     $$("#bl .bl-item").forEach((el) => el.addEventListener("click", () => select(el.dataset.id, true)));
   }
 
@@ -69,7 +69,7 @@
           <label class="switch" title="${uns.length ? "Add the date and lab of every result first" : ""}"><input type="checkbox" id="bd-list" ${b.listed ? "checked" : ""} ${!b.listed && uns.length ? "disabled" : ""}><span class="track"></span>${b.listed ? "Listed for customers" : "List for customers"}</label>
           ${!b.listed && uns.length ? `<span class="bd-why">${icon("alert")}Add the date and lab for ${uns.length} ${uns.length === 1 ? "result" : "results"} first</span>` : ""}
           <div class="bd-btns">
-            <a class="btn sm ghost" href="${B.assessURL(b)}">${icon("sliders")}Open in Assess</a>
+            ${CL.ASSESS ? `<a class="btn sm ghost" href="${B.assessURL(b)}">${icon("sliders")}Open in Assess</a>` : ""}
             ${b.listed ? `<a class="btn sm ghost" href="market.html?lot=${encodeURIComponent(b.id)}">${icon("ext")}Customer view</a>` : ""}
             <button type="button" class="icon-btn" id="bd-more" aria-label="Edit details">${icon("edit")}</button>
             <button type="button" class="icon-btn" id="bd-dl" aria-label="Download the batch record">${icon("download")}</button>
@@ -114,7 +114,8 @@
   function planPred(b, pred, x) {
     if (RT.has(x.fc)) return `${icon("check")}<span><b>Trial batch on file:</b> ${fmt(x.fc, 0)} psi${RT.has(x.fcr) ? ` with ${x.fcr}% RCA` : ""}. It outranks the prediction.</span>`;
     if (pred) return `${icon("info")}<span><b>Predicted ${fmt(pred.p, 1)} MPa</b> (≈ ${fmt(pred.p * RT.PSI, 0)} psi) in Assess on ${esc(fdate(pred.at))}. Confirm with a trial batch.</span>`;
-    return `${icon("info")}<span>No strength yet. <a class="link" href="${B.assessURL(b)}">Predict it in Assess</a>, or add a trial batch result below.</span>`;
+    return CL.ASSESS ? `${icon("info")}<span>No strength yet. <a class="link" href="${B.assessURL(b)}">Predict it in Assess</a>, or add a trial batch result below.</span>`
+      : `${icon("info")}<span>No strength yet. Add a 28-day trial batch result below.</span>`;
   }
 
   /* ---------- lab result rows ---------- */

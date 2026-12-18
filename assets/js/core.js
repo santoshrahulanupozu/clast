@@ -75,8 +75,16 @@
   /** Reads a CSS colour token (for charts). */
   CL.tok = (name) => getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim();
 
+  /* ---------------- Assess page switch ----------------
+     false = Assess is not offered yet: no links to it anywhere, elements marked data-assess stay hidden, and
+     assess.html sends visitors to the home page (open assess.html?preview to work on it). Set to true to bring it back. */
+  CL.ASSESS = false;
+  if (CL.ASSESS) document.documentElement.classList.add("assess-on");
+  else if (/assess\.html$/.test(location.pathname) && !/preview/.test(location.search)) location.replace("index.html");
+
   /* ---------------- header and footer ---------------- */
-  const PAGES = [["assess.html", "Assess"], ["contractor.html", "Contractors"], ["market.html", "Customers"], ["research.html", "Research"]];
+  const PAGES = [["assess.html", "Assess"], ["contractor.html", "Contractors"], ["market.html", "Customers"], ["research.html", "Research"]]
+    .filter(([h]) => CL.ASSESS || h !== "assess.html");
   function header() {
     const here = location.pathname.split("/").pop() || "index.html";
     const links = PAGES.map(([h, t]) => `<li><a href="${h}"${h === here ? ' aria-current="page"' : ""}>${t}</a></li>`).join("");
@@ -88,7 +96,7 @@
   <ul class="nav-links" id="nav-links">${links}<li><a href="index.html#how">How it works</a></li></ul>
   <div class="nav-end">
     <button class="icon-btn" type="button" data-theme-btn></button>
-    <a class="btn sm nav-cta" href="assess.html">Assess material ${CL.icon("arrow", "arrow")}</a>
+    ${CL.ASSESS ? `<a class="btn sm nav-cta" href="assess.html">Assess material ${CL.icon("arrow", "arrow")}</a>` : ""}
     <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">${CL.icon("menu")}</button>
   </div>
 </div></nav>`;
@@ -116,7 +124,7 @@
       <p class="note" style="margin-top:16px">CLAST estimates what recycled concrete aggregate can become before anything is batched or hauled.</p>
     </div>
     <div><h4>Product</h4><ul>
-      <li><a href="assess.html">Assess material</a></li><li><a href="contractor.html">For contractors</a></li><li><a href="market.html">For customers</a></li><li><a href="index.html#how">How it works</a></li></ul></div>
+      ${CL.ASSESS ? '<li><a href="assess.html">Assess material</a></li>' : ""}<li><a href="contractor.html">For contractors</a></li><li><a href="market.html">For customers</a></li><li><a href="index.html#how">How it works</a></li></ul></div>
     <div><h4>Research</h4><ul>
       <li><a href="research.html">Data and model</a></li><li><a href="research.html#studies">Published studies</a></li><li><a href="check.html">Model check</a></li></ul></div>
   </div>
