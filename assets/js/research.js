@@ -345,16 +345,17 @@
 
   let tabs;
   document.addEventListener("DOMContentLoaded", async () => {
+    if (!CL.ASSESS) { $("#t-model").remove(); $("#p-model").remove(); } // model results come back with Assess (CL.ASSESS in core.js)
     tabs = CL.tabs($(".tabs"), (id) => {
       history.replaceState(null, "", "#" + id.slice(2));
       if (id === "p-records") records();
     });
     site = await CL.data("site");
-    model();
+    if (CL.ASSESS) model(); else tabs.pick("p-records");
     yard();
     thresholds();
     loadStudies();
     const h = location.hash.slice(1);
-    if (["model", "records", "studies", "thresholds", "yard"].includes(h)) tabs.pick("p-" + h);
+    if ([CL.ASSESS && "model", "records", "studies", "thresholds", "yard"].includes(h)) tabs.pick("p-" + h);
   });
 })();

@@ -76,11 +76,12 @@
   CL.tok = (name) => getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim();
 
   /* ---------------- Assess page switch ----------------
-     false = Assess is not offered yet: no links to it anywhere, elements marked data-assess stay hidden, and
-     assess.html sends visitors to the home page (open assess.html?preview to work on it). Set to true to bring it back. */
+     false = Assess and the model results are not offered yet: no links to them anywhere, elements marked data-assess
+     stay hidden (the Research page's Model accuracy tab too), and assess.html and check.html send visitors to the home
+     page (add ?preview to the address to work on them). Set to true to bring them back. */
   CL.ASSESS = false;
   if (CL.ASSESS) document.documentElement.classList.add("assess-on");
-  else if (/assess\.html$/.test(location.pathname) && !/preview/.test(location.search)) location.replace("index.html");
+  else if (/(assess|check)\.html$/.test(location.pathname) && !/preview/.test(location.search)) location.replace("index.html");
 
   /* ---------------- header and footer ---------------- */
   const PAGES = [["assess.html", "Assess"], ["contractor.html", "Contractors"], ["market.html", "Customers"], ["research.html", "Research"]]
@@ -126,7 +127,7 @@
     <div><h4>Product</h4><ul>
       ${CL.ASSESS ? '<li><a href="assess.html">Assess material</a></li>' : ""}<li><a href="contractor.html">For contractors</a></li><li><a href="market.html">For customers</a></li><li><a href="index.html#how">How it works</a></li></ul></div>
     <div><h4>Research</h4><ul>
-      <li><a href="research.html">Data and model</a></li><li><a href="research.html#studies">Published studies</a></li><li><a href="check.html">Model check</a></li></ul></div>
+      <li><a href="research.html">${CL.ASSESS ? "Data and model" : "Data and sources"}</a></li><li><a href="research.html#studies">Published studies</a></li>${CL.ASSESS ? '<li><a href="check.html">Model check</a></li>' : ""}</ul></div>
   </div>
   <div class="foot-word" aria-hidden="true">CLAST</div>
   <div class="foot-base"><span>CIRCRETE-AI research project, 2026</span></div>
