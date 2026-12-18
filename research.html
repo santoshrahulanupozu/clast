@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Research · CLAST</title>
+<meta name="description" content="The research behind CLAST: how accurate the strength model is, the measured test results it learned from, the published studies, and the practice yard data.">
+<link rel="icon" href="assets/brand/clast_mark_light.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/clast.css">
+<link rel="stylesheet" href="assets/research.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/research.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head wrap">
+    <div class="eyebrow"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>Research · CIRCRETE-AI</div>
+    <h1>The research behind CLAST</h1>
+    <p class="lede">CLAST's strength model and reuse screening come from the CIRCRETE-AI research project. This page shows how accurate the model is,
+      the measured results it learned from, and where each one was published.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Research sections">
+      <button role="tab" id="t-model" aria-controls="p-model" aria-selected="true">Model accuracy</button>
+      <button role="tab" id="t-records" aria-controls="p-records" aria-selected="false" tabindex="-1">Test results</button>
+      <button role="tab" id="t-studies" aria-controls="p-studies" aria-selected="false" tabindex="-1">Published studies</button>
+      <button role="tab" id="t-thresholds" aria-controls="p-thresholds" aria-selected="false" tabindex="-1">Reuse thresholds</button>
+      <button role="tab" id="t-yard" aria-controls="p-yard" aria-selected="false" tabindex="-1">Practice yard data</button>
+    </div>
+
+    <!-- model -->
+    <section role="tabpanel" id="p-model" aria-labelledby="t-model">
+      <div class="grid g4" id="model-facts"></div>
+      <div class="r-two">
+        <div class="card pad">
+          <h3 style="margin-bottom:4px">Average error by test</h3>
+          <p class="muted cap">Mean absolute error in MPa (lower is better). The main test leaves out one whole study at a time.</p>
+          <div class="legend" id="acc-legend"></div>
+          <div id="acc-chart"></div>
+        </div>
+        <div>
+          <h3>Why the main test is the hard one</h3>
+          <p class="muted">The model is tested on whole studies it never saw, so it never sees the lab or the RCA source it predicts. That is the situation
+            a customer is in. Random splits look better because other results of the same mix and study sit in training.</p>
+          <p class="muted">Random forest was chosen: as accurate as XGBoost on new studies and more stable.</p>
+          <h3 style="margin-top:28px">What the model uses</h3>
+          <ul class="ticks hot">
+            <li>Cement content (kg/m³) and water–cement ratio</li><li>RCA replacement (%) and curing age (days)</li>
+            <li>RCA water absorption, entered as absorption × RCA % (the water the recycled aggregate can soak up)</li>
+          </ul>
+          <h3 style="margin-top:28px">Known limits</h3>
+          <ul class="ticks">
+            <li>Fine RCA: errors of about 7.2 MPa on new studies, against 4.9 MPa for coarse RCA.</li>
+            <li>Self-consolidating concrete: only 3 studies; errors of about 14.8 MPa.</li>
+            <li>Slump is not predicted: on new studies its error was about 38 mm.</li>
+            <li>Design-stage estimate only. It does not certify a stockpile or a structure.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:28px"><table class="data" id="scores"><thead><tr><th>Model</th><th>Test</th><th class="n">Error (MPa)</th><th class="n">Error (% of average)</th><th class="n">R²</th><th class="n">Within ±20%</th></tr></thead><tbody></tbody></table></div>
+      <p class="caption"><a class="link" href="check.html">Check that the browser model matches the Python model <i data-icon="arrow"></i></a></p>
+    </section>
+
+    <!-- records -->
+    <section role="tabpanel" id="p-records" aria-labelledby="t-records" hidden>
+      <p class="muted" style="max-width:52rem">Measured results for recycled-aggregate concrete from published US and Canadian studies (2010–2026). Each value points to the table,
+        figure or page it was taken from. Click a dot or a row to see the full record.</p>
+      <div class="filters card pad">
+        <div class="f-row">
+          <div class="f-search"><i data-icon="search"></i><input class="input" id="f-q" type="search" placeholder="Search study, mix or source" aria-label="Search records"></div>
+          <div class="f-group"><span class="k">Country</span><div class="chips" id="f-country"></div></div>
+          <div class="f-group"><span class="k">RCA fraction</span><div class="chips" id="f-frac"></div></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group f-range"><span class="k">RCA replacement <b class="num" id="f-rca-v"></b></span>
+            <div class="dual"><input class="range" id="f-lo" type="range" min="0" max="100" step="5" value="0" aria-label="Lowest RCA %"><input class="range" id="f-hi" type="range" min="0" max="100" step="5" value="100" aria-label="Highest RCA %"></div></div>
+          <div class="f-group"><span class="k">Curing age (days)</span><div class="chips" id="f-age"></div></div>
+          <label class="switch"><input type="checkbox" id="f-model"><span class="track"></span>Only results used by the model</label>
+          <button class="btn sm ghost" type="button" id="f-clear">Clear</button>
+        </div>
+      </div>
+      <div class="grid g4" id="rec-metrics" style="margin:20px 0"></div>
+      <div class="card pad">
+        <div class="chart-top-r"><h3 style="margin:0">Strength against RCA replacement</h3><span class="muted" style="font-size:.86rem">Each dot is one result in the selection</span></div>
+        <div id="scatter" style="margin-top:10px"></div>
+        <p class="caption">Mixes differ in cement, w/c and age, so the spread at each RCA % is mostly from those, not from the RCA. That is why the model uses all five inputs.</p>
+      </div>
+      <div class="rec-bar"><span class="muted" id="rec-count"></span><button class="btn sm ghost" type="button" id="rec-csv"><i data-icon="download"></i>Download selection (CSV)</button></div>
+      <div class="table-wrap"><table class="data" id="rec-table"><thead></thead><tbody></tbody></table></div>
+      <div class="pager"><span id="pg-info"></span><div class="btns"><button class="btn sm ghost" type="button" id="pg-prev">Previous</button><button class="btn sm ghost" type="button" id="pg-next">Next</button></div></div>
+      <p class="caption">"Figure (digitized)" means the value was read off a chart, so it is less precise than a table value. Blank cells were not reported in the study; nothing was filled in.</p>
+    </section>
+
+    <!-- studies -->
+    <section role="tabpanel" id="p-studies" aria-labelledby="t-studies" hidden>
+      <div class="studies-top">
+        <p class="muted" style="margin:0;max-width:44rem">The published studies the test results come from. Data are from the US and Canada only.</p>
+        <div class="f-search"><i data-icon="search"></i><input class="input" id="s-q" type="search" placeholder="Search author, title or journal" aria-label="Search studies"></div>
+      </div>
+      <div id="studies" class="studies"></div>
+    </section>
+
+    <!-- thresholds -->
+    <section role="tabpanel" id="p-thresholds" aria-labelledby="t-thresholds" hidden>
+      <p class="muted" style="max-width:50rem">The limits CLAST uses to rank the three reuse routes. Every limit comes from a US source. Research from other
+        countries appears only as a supplementary note.</p>
+      <div class="grid g4" id="thr-facts" style="margin:22px 0 28px"></div>
+      <div class="subnav" role="tablist" aria-label="Threshold sections">
+        <button role="tab" id="st-limits" aria-controls="sp-limits" aria-selected="true">Limits</button>
+        <button role="tab" id="st-codes" aria-controls="sp-codes" aria-selected="false" tabindex="-1">Codes</button>
+        <button role="tab" id="st-georgia" aria-controls="sp-georgia" aria-selected="false" tabindex="-1">Georgia data</button>
+        <button role="tab" id="st-states" aria-controls="sp-states" aria-selected="false" tabindex="-1">States and prices</button>
+        <button role="tab" id="st-sources" aria-controls="sp-sources" aria-selected="false" tabindex="-1">Sources</button>
+      </div>
+
+      <div role="tabpanel" id="sp-limits" aria-labelledby="st-limits" class="sub">
+        <div class="sub-top"><div class="seg" id="lim-route" role="group" aria-label="Route"></div><span class="muted cap" style="margin:0">Select a row for the full rule and its sources.</span></div>
+        <div class="rows" id="lim-rows"></div>
+      </div>
+      <div role="tabpanel" id="sp-codes" aria-labelledby="st-codes" class="sub" hidden>
+        <div class="sub-top"><div class="seg" id="code-route" role="group" aria-label="Route"></div><span class="muted cap" style="margin:0">Codes that could not be obtained are marked as such.</span></div>
+        <div class="rows" id="code-rows"></div>
+      </div>
+      <div role="tabpanel" id="sp-georgia" aria-labelledby="st-georgia" class="sub" hidden>
+        <p class="muted cap" id="ga-cap">Every published test value found on real Georgia recycled concrete. Select a row to see how it compares with the limits.</p>
+        <div class="rows" id="ga-rows"></div>
+        <p class="r-miss"><i data-icon="info"></i><span>Not in any public document: absorption, CBR, leachate pH, contaminants, sulfate, or the gradation of a named Georgia stockpile.</span></p>
+      </div>
+      <div role="tabpanel" id="sp-states" aria-labelledby="st-states" class="sub" hidden>
+        <div class="r-two" style="margin-top:0">
+          <div>
+            <h3>Which state DOTs allow RCA in concrete paving</h3>
+            <p class="muted cap">All 50 states, from the Texas DOT review in report 0-7074-1 (2025), Table 2.4.</p>
+            <div id="states-bar"></div>
+            <div class="legend" id="states-legend" style="margin-top:10px"></div>
+            <ul class="ticks" id="states-caps" style="margin-top:16px"></ul>
+          </div>
+          <div>
+            <h3>Price standard</h3>
+            <p class="muted cap">Fayette County's August 2024 bids for graded aggregate base, delivered. Real quotes, so CLAST and the Step 6 workbook use them by default.</p>
+            <div class="table-wrap"><table class="data" id="fay"><thead><tr><th>Bidder</th><th class="n">Virgin ($/ton)</th><th class="n">Recycled ($/ton)</th></tr></thead><tbody></tbody></table></div>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="sp-sources" aria-labelledby="st-sources" class="sub" hidden>
+        <div class="sub-top">
+          <div class="chips" id="src-f"></div>
+          <div class="f-search"><i data-icon="search"></i><input class="input" id="src-q" type="search" placeholder="Search sources" aria-label="Search sources"></div>
+        </div>
+        <p class="muted cap" id="backing-cap"></p>
+        <div id="backing" class="studies"></div>
+        <details class="acc" style="margin-top:20px"><summary id="to-read-sum">Found, not yet read</summary><div class="acc-body"><ul class="ticks" id="to-read"></ul></div></details>
+      </div>
+    </section>
+
+    <!-- yard -->
+    <section role="tabpanel" id="p-yard" aria-labelledby="t-yard" hidden>
+      <div class="notice practice"><i data-icon="alert"></i><div><b>Practice data, not field evidence.</b> Simulated truck-scale records for one recycling yard, built from published
+        US values and labelled assumptions, because no yard has shared real tickets. Not data from any company. Used to plan the marketplace listing.</div></div>
+      <div class="grid g4" id="yard-metrics" style="margin-bottom:20px"></div>
+      <div class="card pad">
+        <h3 style="margin-bottom:4px">Stockpiles at week end</h3>
+        <div class="legend"><span><i style="background:var(--stone)"></i>Raw concrete</span><span><i style="background:var(--ember)"></i>Recycled aggregate</span></div>
+        <div id="yard-chart"></div>
+        <p class="caption" id="yard-cap"></p>
+      </div>
+      <div class="table-wrap" style="margin-top:20px"><table class="data" id="yard-table"><thead><tr><th>Week ending</th><th class="n">Received (t)</th><th class="n">Fed to crusher (t)</th><th class="n">Produced (t)</th><th class="n">Sold (t)</th><th class="n">Raw stock (t)</th><th class="n">Processed stock (t)</th></tr></thead><tbody></tbody></table></div>
+      <div class="r-two" style="margin-top:28px">
+        <div><h3>Stock-balance checks</h3><div id="checks"></div></div>
+        <div><h3>Where every input comes from</h3><div class="table-wrap"><table class="data" id="assume"><thead><tr><th>Input</th><th class="n">Value</th><th>Source or assumption</th></tr></thead><tbody></tbody></table></div>
+          <p class="caption">V### = value in the Step 4 literature table. Inputs marked "Assumption" have no published value; real yard records should replace them first.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CLAST · What can your concrete become?</title>
+<meta name="description" content="CLAST estimates how strong recycled-aggregate concrete will be, where recycled concrete aggregate can go, and what it costs against quarried stone.">
+<link rel="icon" href="assets/brand/clast_mark_light.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/clast.css">
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/home.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+
+  <!-- ============ hero ============ -->
+  <section class="hero">
+    <div class="agg" id="agg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow reveal"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>Recycled concrete aggregate</div>
+        <h1 class="reveal d1">Old concrete.<br><span class="em">Proven strength.</span></h1>
+        <p class="lede reveal d2">Tell CLAST what you have and what you need. It estimates how strong your recycled-aggregate concrete will be,
+          where the material can go, and what it costs against quarried stone, before anything is batched or hauled.</p>
+        <div class="cta reveal d3">
+          <a class="btn" href="assess.html">Assess your material <i data-icon="arrow"></i></a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+        <div class="roles reveal d3"><a href="contractor.html"><b>I have material</b>Log batches and their tests</a><a href="market.html"><b>I need material</b>Find tested batches</a></div>
+      </div>
+
+      <div class="demo card reveal d2" aria-label="Live example">
+        <div class="demo-top">
+          <span class="card-label" style="margin:0"><span class="live"></span>Live example</span>
+          <span class="mono muted demo-mix" id="demo-mix"></span>
+        </div>
+        <div class="demo-res">
+          <div><div class="big num"><span id="demo-v">45.0</span><small>MPa</small></div><div class="muted" id="demo-psi"></div></div>
+          <div id="demo-pill"></div>
+        </div>
+        <div id="demo-chart"></div>
+        <label class="demo-ctl" for="demo-r"><span>RCA replacement</span><b class="num" id="demo-r-v">50%</b></label>
+        <input class="range" id="demo-r" type="range" min="0" max="100" step="5" value="50" aria-label="RCA replacement in the example">
+        <div class="demo-foot"><span class="muted">Target 4,000 psi (27.6 MPa)</span><a class="link" href="assess.html">Use your own mix <i data-icon="arrow"></i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ how it works ============ -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>How it works</div>
+        <h2>Three steps from rubble to a decision</h2>
+        <p>Describe the material once. CLAST answers the three questions every buyer and recycler asks.</p>
+      </div>
+      <ol class="steps">
+        <li class="step card reveal">
+          <div class="step-n">01</div>
+          <h3>Describe what you have</h3>
+          <p>Your recycled aggregate (how much replaces natural stone, its type and water absorption), the concrete mix, the target strength and your haul distances.</p>
+          <div class="mini mini-in" aria-hidden="true">
+            <div><span>Target</span><b>4,000 psi</b></div><div><span>RCA</span><b>50 %</b></div><div><span>Absorption</span><b>5.0 %</b></div><div><span>w/c</span><b>0.45</b></div>
+          </div>
+        </li>
+        <li class="step card reveal d1">
+          <div class="step-n">02</div>
+          <h3>See the strength</h3>
+          <p>A machine-learning model trained on published test results predicts the compressive strength, with a 90% range and a check against your target.</p>
+          <div class="mini mini-gauge" aria-hidden="true"><i class="band"></i><i class="tgt"></i><i class="pt"></i></div>
+        </li>
+        <li class="step card reveal d2">
+          <div class="step-n">03</div>
+          <h3>Choose the route</h3>
+          <p>New concrete, road base or engineered fill, ranked for your result, with the tests still needed and the energy and cost against quarried stone.</p>
+          <div class="mini mini-routes" aria-hidden="true"><span class="on">New concrete</span><span>Road base</span><span>Fill</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ the block ============ -->
+  <section class="block-sec" id="block">
+    <div class="block-sticky">
+      <div class="wrap block-grid">
+        <div class="block-copy">
+          <div class="eyebrow"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>Three answers, one block</div>
+          <h2>One piece of concrete,<br>three questions.</h2>
+          <p class="muted">The CLAST mark is one concrete block broken into three pieces, one for each answer.</p>
+          <ul class="answers">
+            <li data-face="top"><i style="background:var(--ember)"></i><div><b>How strong will it be?</b><span>Compressive strength from five inputs, with a 90% range.</span></div></li>
+            <li data-face="right"><i style="background:var(--sand)"></i><div><b>Where can it go?</b><span>Concrete, road base or fill, screened against GDOT, ASTM and Georgia EPD.</span></div></li>
+            <li data-face="left"><i style="background:var(--stone)"></i><div><b>Does it pay?</b><span>Energy and cost per tonne against quarried stone, by haul distance.</span></div></li>
+          </ul>
+        </div>
+        <div class="cube-stage" aria-hidden="true">
+          <svg id="cube" viewBox="-30 -30 160 160"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ who ============ -->
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>Who it is for</div>
+        <h2>For everyone between the demolition and the next pour</h2>
+      </div>
+      <div class="grid g3">
+        <article class="card pad lift reveal"><div class="who-ico"><i data-icon="truck"></i></div><h3>Contractors and recyclers</h3>
+          <p class="muted">Log each stockpile lot with the tests you have done, see which reuse it qualifies for and which test moves it up, then list it.</p>
+          <a class="link" href="contractor.html">Open the workspace <i data-icon="arrow"></i></a></article>
+        <article class="card pad lift reveal d1"><div class="who-ico"><i data-icon="building"></i></div><h3>Customers and buyers</h3>
+          <p class="muted">Find listed batches that meet the limits for your use, and see each batch's test results, who ran them and what is still missing.</p>
+          <a class="link" href="market.html">Find tested material <i data-icon="arrow"></i></a></article>
+        <article class="card pad lift reveal d2"><div class="who-ico"><i data-icon="road"></i></div><h3>DOTs and owners</h3>
+          <p class="muted">Screen reuse routes against specifications and compare energy and cost with quarried stone at real haul distances.</p>
+          <a class="link" href="assess.html#cost">Compare costs <i data-icon="arrow"></i></a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ research ============ -->
+  <section class="section tight">
+    <div class="wrap research-strip reveal">
+      <div class="rs-mark" aria-hidden="true"><i data-icon="book"></i></div>
+      <div>
+        <h3>Built on published research</h3>
+        <p class="muted">The strength model learned from measured results in peer-reviewed and DOT studies from the US and Canada, and was tested
+          on whole studies it never saw. Every value traces back to the table or figure it came from.</p>
+      </div>
+      <a class="btn ghost" href="research.html">About the research <i data-icon="arrow"></i></a>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="wrap">
+    <div class="final reveal">
+      <div class="final-tex" aria-hidden="true"></div>
+      <div class="final-copy">
+        <h2>Know what your concrete can become before it leaves the yard.</h2>
+        <p>Nothing you enter leaves your browser.</p>
+      </div>
+      <a class="btn" href="assess.html">Assess your material <i data-icon="arrow"></i></a>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

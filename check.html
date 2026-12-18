@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Model check · CLAST</title>
+<meta name="description" content="Checks that the strength model running in your browser gives the same predictions as the Python model.">
+<link rel="icon" href="assets/brand/clast_mark_light.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/clast.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/forest.js" defer></script>
+<script src="assets/js/xgb.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main" class="wrap">
+  <header class="page-head" style="padding-left:0;padding-right:0">
+    <div class="eyebrow"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>Research · model check</div>
+    <h1>Same models, in your browser</h1>
+    <p class="lede">Both strength models were trained in Python and exported for the browser: the random forest (scikit-learn) to <span class="mono">model/forest.bin</span>
+      and the second model, XGBoost, to <span class="mono">model/xgb.json</span>. This page runs both browser copies on 400 saved test mixes and compares each prediction with the Python one.</p>
+  </header>
+  <h2 style="margin:8px 0 12px">Random forest (main model)</h2>
+  <div class="grid g4" id="out"><div class="card metric"><div class="k">Status</div><div class="v" style="font-size:1.2rem">Running…</div></div></div>
+  <h2 style="margin:28px 0 12px">XGBoost (second model)</h2>
+  <div class="grid g4" id="out2"><div class="card metric"><div class="k">Status</div><div class="v" style="font-size:1.2rem">Running…</div></div></div>
+  <h2 style="margin:28px 0 6px">Input drivers (XGBoost SHAP)</h2>
+  <p class="muted" style="margin:0 0 12px">How much each input moves the XGBoost prediction, against XGBoost's own SHAP values in Python, for all 5 inputs and the average.
+    XGBoost rounds these in 32-bit floats, so a difference under 0.001 MPa counts as a match.</p>
+  <div class="grid g4" id="out3"><div class="card metric"><div class="k">Status</div><div class="v" style="font-size:1.2rem">Running…</div></div></div>
+  <div class="table-wrap" style="margin-top:24px"><table class="data" id="tbl"><thead><tr><th class="n">#</th><th class="n">Cement</th><th class="n">w/c</th><th class="n">RCA %</th><th class="n">Age</th><th class="n">Abs. load</th><th class="n">Forest, Python (MPa)</th><th class="n">Forest, browser (MPa)</th><th class="n">Difference</th><th class="n">XGBoost, Python (MPa)</th><th class="n">XGBoost, browser (MPa)</th><th class="n">Difference</th></tr></thead><tbody></tbody></table></div>
+  <p class="caption">First 25 of 400 test mixes shown. The test set holds every 7th training result, the example mix at 0–100% RCA, and random mixes inside the data ranges.</p>
+</main>
+<div id="site-footer"></div>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const out = document.getElementById("out");
+  try {
+    const [m, xg, chk] = await Promise.all([CLASTForest.loadForest("model/forest.bin"), CLASTXGB.loadXGB("model/xgb.json"), fetch("model/check.json").then((r) => r.json())]);
+    if (!chk.xgb) throw new Error("check.json has no XGBoost predictions; run tools/build_xgb.py");
+    const run = (mdl, ref) => {
+      const t0 = performance.now(), js = chk.x.map((x) => mdl.predictRaw(x)), ms = performance.now() - t0;
+      const diffs = js.map((v, i) => Math.abs(v - ref[i]));
+      return { js, ms, diffs, max: Math.max(...diffs) };
+    };
+    const card = (el, r) => {
+      const pass = r.max < 1e-9;
+      el.innerHTML = [["Result", pass ? "Identical" : "Different", pass ? "good" : "bad"], ["Test mixes", chk.x.length], ["Largest difference", r.max.toExponential(1) + " MPa"],
+        ["Time for 400", r.ms.toFixed(0) + " ms"]].map(([k, v, c]) => `<div class="card metric"><div class="k">${k}</div><div class="v" ${c ? `style="color:var(--${c})"` : ""}>${v}</div></div>`).join("");
+    };
+    const rf = run(m, chk.python), xb = run(xg, chk.xgb);
+    card(out, rf);
+    card(document.getElementById("out2"), xb);
+    if (!chk.xgb_shap) throw new Error("check.json has no XGBoost SHAP values; run tools/build_xgb.py");
+    const t1 = performance.now();
+    let smax = 0, sumMax = 0;
+    chk.x.forEach((x, i) => {
+      const s = xg.shapRaw(x), mine = [...s.drivers, s.average], ref = chk.xgb_shap[i];
+      mine.forEach((v, k) => (smax = Math.max(smax, Math.abs(v - ref[k]))));
+      sumMax = Math.max(sumMax, Math.abs(mine.reduce((a, b) => a + b, 0) - xb.js[i]));
+    });
+    const sms = performance.now() - t1, spass = smax < 1e-3;
+    document.getElementById("out3").innerHTML = [["Result", spass ? "Matches" : "Different", spass ? "good" : "bad"], ["Values compared", chk.x.length * 6],
+      ["Largest difference", smax.toExponential(1) + " MPa"], ["Drivers + average vs prediction", sumMax.toExponential(1) + " MPa"], ["Time for 400", sms.toFixed(0) + " ms"]]
+      .map(([k, v, c]) => `<div class="card metric"><div class="k">${k}</div><div class="v" ${c ? `style="color:var(--${c})"` : ""}>${v}</div></div>`).join("");
+    document.querySelector("#tbl tbody").innerHTML = chk.x.slice(0, 25).map((x, i) => `<tr><td class="n">${i + 1}</td>${x.map((v, k) => `<td class="n">${CL.fmt(v, k === 1 ? 2 : k === 4 ? 2 : 0)}</td>`).join("")}
+      <td class="n">${chk.python[i].toFixed(4)}</td><td class="n">${rf.js[i].toFixed(4)}</td><td class="n">${rf.diffs[i].toExponential(1)}</td>
+      <td class="n">${chk.xgb[i].toFixed(4)}</td><td class="n">${xb.js[i].toFixed(4)}</td><td class="n">${xb.diffs[i].toExponential(1)}</td></tr>`).join("");
+  } catch (e) {
+    out.innerHTML = `<div class="notice bad" style="grid-column:1/-1">${CL.icon("alert")}<div><b>The check could not run.</b> ${CL.esc(e.message)}</div></div>`;
+  }
+});
+</script>
+</body>
+</html>

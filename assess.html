@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Assess material · CLAST</title>
+<meta name="description" content="Enter your recycled concrete aggregate and what you need. CLAST estimates the strength, ranks the possible reuse routes and compares energy and cost with quarried stone.">
+<link rel="icon" href="assets/brand/clast_mark_light.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/clast.css">
+<link rel="stylesheet" href="assets/routes.css">
+<link rel="stylesheet" href="assets/assess.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/forest.js" defer></script>
+<script src="assets/js/xgb.js" defer></script>
+<script src="assets/js/routes.js" defer></script>
+<script src="assets/js/batches.js" defer></script>
+<script src="assets/js/assess.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head wrap">
+    <div class="eyebrow"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>Assess · strength, reuse, cost</div>
+    <h1>What can your concrete become?</h1>
+    <p class="lede">Describe your recycled concrete aggregate and what you need. CLAST estimates how strong the new concrete will be,
+      ranks where the material can go, and compares energy and cost with quarried stone. Results update as you type.</p>
+  </header>
+
+  <div class="wrap assess">
+    <!-- ================= inputs ================= -->
+    <form class="panel card no-print" id="inputs" autocomplete="off" aria-label="Your material and requirement" onsubmit="return false">
+      <div class="panel-scroll">
+        <fieldset>
+          <legend><span class="lg-n">A</span>What you need</legend>
+          <div class="field">
+            <div class="field-top"><label for="target">Target strength</label><span><input class="numbox" id="target-n" type="number" min="1000" max="12000" step="250" aria-label="Target strength in psi"><span class="unit">psi</span></span></div>
+            <input class="range" id="target" type="range" min="2000" max="8000" step="250">
+            <div class="chips" style="margin-top:10px" id="target-presets" aria-label="Common targets">
+              <button type="button" class="chip" data-v="3000">3,000</button><button type="button" class="chip" data-v="4000">4,000</button>
+              <button type="button" class="chip" data-v="5000">5,000</button><button type="button" class="chip" data-v="6000">6,000</button>
+            </div>
+            <div class="hint" id="target-mpa"></div>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="qty">Quantity of aggregate</label><span><input class="numbox" id="qty" type="number" min="0" step="10"><span class="unit">t</span></span></div>
+            <div class="hint">Used for the energy and cost totals.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="lg-n">B</span>Your recycled aggregate</legend>
+          <div class="field">
+            <div class="field-top"><label for="rca">RCA replacement</label><span><input class="numbox" id="rca-n" type="number" min="0" max="100" step="5" aria-label="RCA replacement in percent"><span class="unit">%</span></span></div>
+            <input class="range" id="rca" type="range" min="0" max="100" step="5">
+            <div class="range-ends"><span>0% natural only</span><span>100% recycled</span></div>
+            <div class="hint">Share of the natural aggregate replaced by RCA.</div>
+          </div>
+          <div class="field">
+            <div class="label" id="type-l" style="margin-bottom:8px">RCA type</div>
+            <div class="seg" id="type" role="group" aria-labelledby="type-l">
+              <button type="button" data-v="coarse">Coarse</button><button type="button" data-v="fine">Fine</button><button type="button" data-v="both">Coarse + fine</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="abs">Water absorption</label><span><input class="numbox" id="abs-n" type="number" min="0" max="15" step="0.1" aria-label="RCA water absorption in percent"><span class="unit">%</span></span></div>
+            <input class="range" id="abs" type="range" min="0.5" max="12" step="0.1">
+            <div class="hint">Measured on the RCA (ASTM C127 coarse, C128 fine). Natural stone is about 0.5–1.5%.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="lg-n">C</span>Concrete mix</legend>
+          <div class="field">
+            <div class="field-top"><label for="cem">Cement</label><span><input class="numbox" id="cem-n" type="number" min="0" step="5" aria-label="Cement in kilograms per cubic metre"><span class="unit">kg/m³</span></span></div>
+            <input class="range" id="cem" type="range" min="150" max="600" step="5">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="wc">Water–cement ratio</label><span><input class="numbox" id="wc-n" type="number" min="0" step="0.01" aria-label="Water to cement ratio"><span class="unit">w/c</span></span></div>
+            <input class="range" id="wc" type="range" min="0.30" max="0.80" step="0.01">
+            <div class="hint">Water divided by Portland cement only.</div>
+          </div>
+          <div class="field">
+            <div class="field-top"><span class="label" id="age-l">Curing age</span><span><input class="numbox" id="age-n" type="number" min="1" max="365" step="1" aria-label="Curing age in days"><span class="unit">days</span></span></div>
+            <div class="chips" id="age" role="group" aria-labelledby="age-l">
+              <button type="button" class="chip" data-v="3">3</button><button type="button" class="chip" data-v="7">7</button><button type="button" class="chip" data-v="14">14</button>
+              <button type="button" class="chip" data-v="28">28</button><button type="button" class="chip" data-v="56">56</button><button type="button" class="chip" data-v="90">90</button>
+            </div>
+          </div>
+          <label class="switch"><input type="checkbox" id="scc"><span class="track"></span>Self-consolidating concrete (SCC)</label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="lg-n">D</span>Haul distances</legend>
+          <div class="field">
+            <div class="field-top"><label for="dy">Recycling yard to site</label><span><input class="numbox" id="dy-n" type="number" min="5" max="100" step="1" aria-label="Recycling yard distance in km"><span class="unit">km</span></span></div>
+            <input class="range" id="dy" type="range" min="5" max="100" step="1">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="dq">Quarry to site</label><span><input class="numbox" id="dq-n" type="number" min="5" max="100" step="1" aria-label="Quarry distance in km"><span class="unit">km</span></span></div>
+            <input class="range" id="dq" type="range" min="5" max="100" step="1">
+          </div>
+          <button type="button" class="link" id="atlanta" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:500">Use the Atlanta case</button>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="lg-n">E</span>Lab results <span class="muted" style="font:400 .85rem var(--f-text)">optional</span></legend>
+          <div class="field">
+            <div class="label" id="src-l" style="margin-bottom:8px">Where the concrete came from</div>
+            <div class="seg" id="src" role="group" aria-labelledby="src-l">
+              <button type="button" data-v="known">Pavement or structure</button><button type="button" data-v="unknown">Demolition</button><button type="button" data-v="unsure">Not sure</button>
+            </div>
+            <div class="hint">GDOT calls pavement or structural concrete a known source. Demolition material has extra rules for road base.</div>
+          </div>
+          <div class="field tests">
+            <label class="test"><span>LA abrasion</span><span><input class="numbox" id="la" type="number" min="0" max="100" step="1" placeholder="–" aria-label="LA abrasion loss in percent"><span class="unit">%</span></span></label>
+            <label class="test"><span>Passing No. 200, washed</span><span><input class="numbox" id="p200" type="number" min="0" max="40" step="0.1" placeholder="–" aria-label="Percent passing the No. 200 sieve, washed"><span class="unit">%</span></span></label>
+            <label class="test"><span>CBR</span><span><input class="numbox" id="cbr" type="number" min="0" max="300" step="1" placeholder="–" aria-label="California Bearing Ratio in percent"><span class="unit">%</span></span></label>
+            <label class="test"><span>Leachate pH</span><span><input class="numbox" id="ph" type="number" min="0" max="14" step="0.1" placeholder="–" aria-label="Leachate pH"><span class="unit">pH</span></span></label>
+            <div class="hint">Leave a box empty if it was not tested. Each result ticks off a test under Reuse.</div>
+          </div>
+          <details class="more-tests">
+            <summary>More results <span class="muted">trial batch, cleanliness, sulfate</span></summary>
+            <div class="field tests">
+              <label class="test"><span>Trial batch, 28 days<small>ASTM C39, at this RCA %</small></span><span><input class="numbox" id="fc" type="number" min="500" max="15000" step="10" placeholder="–" aria-label="Measured 28-day strength of a trial batch in psi"><span class="unit">psi</span></span></label>
+              <label class="test"><span>Harmful material<small>ASTM C295</small></span><span><input class="numbox" id="dl" type="number" min="0" max="20" step="0.01" placeholder="–" aria-label="Harmful material in percent"><span class="unit">%</span></span></label>
+              <label class="test"><span>Foreign material, total<small>GDOT 815</small></span><span><input class="numbox" id="fmt" type="number" min="0" max="20" step="0.01" placeholder="–" aria-label="Total foreign material in percent"><span class="unit">%</span></span></label>
+              <label class="test"><span>Sulfate<small>Tex-145-E</small></span><span><input class="numbox" id="so4" type="number" min="0" max="50000" step="10" placeholder="–" aria-label="Sulfate in parts per million"><span class="unit">ppm</span></span></label>
+              <div class="hint">A trial batch measured with your RCA outranks the predicted strength for new concrete.</div>
+            </div>
+          </details>
+        </fieldset>
+      </div>
+      <div class="panel-foot">
+        <button type="button" class="btn ghost sm" id="reset">Reset</button>
+        <button type="button" class="btn ghost sm" id="share">Copy link</button>
+        <button type="button" class="btn sm ink" id="print">Save as PDF</button>
+      </div>
+    </form>
+
+    <!-- ================= results ================= -->
+    <div class="results">
+      <nav class="rnav no-print" id="rnav" aria-label="Results">
+        <a href="#strength" class="on"><b>01</b>Strength</a><a href="#reuse"><b>02</b>Reuse</a><a href="#cost"><b>03</b>Energy and cost</a>
+        <span class="rnav-live" id="rnav-live"><i></i><span class="num" id="rnav-v">–</span></span>
+      </nav>
+      <div class="loading card pad" id="loading">
+        <div class="card-label">Loading the strength model</div>
+        <p class="muted" style="margin:0 0 12px">500 decision trees trained on 1,409 measured results, about 3.9 MB, plus a second model (XGBoost) for comparison. It runs in your browser, so nothing you enter leaves this page.</p>
+        <div class="loadbar"><i id="loadbar"></i></div>
+      </div>
+
+      <!-- 01 strength -->
+      <section id="strength" class="res-sec" aria-labelledby="h-strength">
+        <div class="res-head"><span class="res-n">01</span><h2 id="h-strength">Strength</h2></div>
+        <div class="card hero-res" id="hero-res">
+          <div class="hr-main">
+            <div class="card-label" id="pred-label">Predicted compressive strength</div>
+            <div class="big num"><span id="pred">–</span><small>MPa</small></div>
+            <div class="psi num" id="pred-psi">–</div>
+          </div>
+          <div class="hr-side">
+            <div id="verdict-pill"></div>
+            <p id="verdict" class="verdict"></p>
+          </div>
+          <div class="gauge" id="gauge" aria-hidden="true"></div>
+          <div class="gauge-cap"><span id="range-text"></span><span class="muted" id="range-help"></span></div>
+          <div class="model-two" id="xgb-row" aria-live="polite"></div>
+        </div>
+        <div id="warnings" aria-live="polite"></div>
+
+        <div class="card pad drivers-card" id="drivers-card" hidden style="margin-top:20px">
+          <h3 style="margin-bottom:4px">What drives this prediction</h3>
+          <p class="muted" style="margin:0;font-size:.92rem" id="drivers-lede">How much each input moves the prediction up or down.</p>
+          <div class="drivers" id="drivers" role="list"></div>
+          <p class="caption" id="drivers-note"></p>
+        </div>
+
+        <div class="card pad" style="margin-top:20px">
+          <div class="chart-top">
+            <div>
+              <h3 style="margin-bottom:4px">How much RCA can this mix take?</h3>
+              <p class="muted" style="margin:0;font-size:.92rem">Predicted strength at every RCA %, other inputs unchanged.</p>
+            </div>
+            <div class="legend" style="margin:0"><span><i style="background:var(--ember)"></i>Predicted</span><span><i class="band" style="background:var(--ember)"></i>90% range</span><span style="color:var(--muted)"><i class="dash"></i>Target</span></div>
+          </div>
+          <div id="curve" style="margin-top:14px"></div>
+          <div class="grid g2" style="margin-top:16px">
+            <div class="kpi"><div class="k">Highest RCA % where the prediction meets the target</div><div class="v num" id="hp">–</div></div>
+            <div class="kpi"><div class="k">Highest RCA % where even the low end meets it</div><div class="v num" id="hl">–</div></div>
+          </div>
+        </div>
+
+        <div class="card pad" style="margin-top:20px">
+          <h3 style="margin-bottom:4px">Closest measured results</h3>
+          <p class="muted" style="margin:0 0 14px;font-size:.92rem">Real test results with inputs closest to yours, from the published research the model learned from.</p>
+          <div class="table-wrap"><table class="data" id="near"><thead><tr>
+            <th>Source</th><th class="n">Cement</th><th class="n">w/c</th><th class="n">RCA %</th><th class="n">Age</th><th class="n">Absorption</th><th class="n">Measured</th>
+          </tr></thead><tbody></tbody></table></div>
+          <p class="caption">Cement in kg/m³, age in days, absorption in %, measured strength in MPa. <a class="link" href="research.html">About the research</a></p>
+        </div>
+      </section>
+
+      <!-- 02 reuse -->
+      <section id="reuse" class="res-sec" aria-labelledby="h-reuse">
+        <div class="res-head"><span class="res-n">02</span><h2 id="h-reuse">Where it can go</h2></div>
+        <p class="muted res-intro" id="reuse-intro"></p>
+        <div class="rtabs" id="rtabs" role="tablist" aria-label="Reuse routes, best first"></div>
+        <div class="rpanels" id="rpanels"></div>
+        <div class="batch-bar no-print" id="batch-bar" aria-live="polite"></div>
+        <p class="r-note"><i data-icon="info"></i><span>Checked against 20 US limits (GDOT, FHWA, ASTM, AASHTO, state DOTs).</span>
+          <a class="link" href="research.html#thresholds">How the limits were set</a></p>
+      </section>
+
+      <!-- 03 cost -->
+      <section id="cost" class="res-sec" aria-labelledby="h-cost">
+        <div class="res-head"><span class="res-n">03</span><h2 id="h-cost">Energy and cost</h2></div>
+        <p class="muted res-intro">One tonne of specification-compliant road-base aggregate delivered to your site: recycled concrete from the yard,
+          or crushed stone from the quarry. Change the haul distances in panel D.</p>
+        <div class="price-bar">
+          <span class="label" id="pb-l">Prices</span>
+          <div class="seg" id="pb" role="group" aria-labelledby="pb-l">
+            <button type="button" data-v="fay">Fayette County bids (standard)</button><button type="button" data-v="bhh">Hauler interview</button>
+          </div>
+        </div>
+        <div class="vs" id="vs"></div>
+        <div class="grid g2" style="margin-top:20px">
+          <div class="card pad"><h3 style="margin-bottom:2px">Energy</h3><p class="muted cap-sm">Megajoules per tonne, by yard distance</p>
+            <div class="legend"><span><i style="background:var(--ember)"></i>Recycled</span><span style="color:var(--muted)"><i class="dash"></i><span class="q-lab">Quarried stone</span></span></div><div id="ch-energy"></div></div>
+          <div class="card pad"><h3 style="margin-bottom:2px">Cost</h3><p class="muted cap-sm">US dollars per tonne, by yard distance</p>
+            <div class="legend"><span><i style="background:var(--ember)"></i>Recycled</span><span style="color:var(--muted)"><i class="dash"></i><span class="q-lab">Quarried stone</span></span></div><div id="ch-cost"></div></div>
+        </div>
+        <p class="caption">Ember line: recycled, as the yard gets farther away. Dashed line: quarried stone at your quarry distance. Where they cross is the break-even distance; the dot is your yard.</p>
+        <div class="card pad accent" id="georgia" style="margin-top:20px"></div>
+        <details class="acc" style="margin-top:20px"><summary>Assumptions behind these numbers</summary><div class="acc-body"><ul class="ticks">
+          <li>Values come from the Step 6 energy and cost workbook (version 2, 25 Nov 2026) at its default inputs. They are for checking, not quoting.</li>
+          <li>Standard prices: Fayette County's August 2024 public bids for graded aggregate base, delivered (medians of 4 bids: recycled $27.47, virgin $32.18 per short ton). They are real quotes, so they are the project standard.</li>
+          <li>The bid prices are converted to 2025 dollars per metric ton and treated as the delivered price at the measured metro Atlanta distances (12.8 km to a recycling yard, 14.75 km to a quarry). Other distances add or remove haul cost at $0.27 per tonne-km.</li>
+          <li>"Hauler interview" switches to an Atlanta hauler's 2026 per-load prices, where recycled costs more. It is kept for comparison.</li>
+          <li>Empty truck return trips are included.</li>
+          <li>Processing energy: 34 MJ/t for recycled concrete and 54 MJ/t for crushed stone (USGS Circular 1176, 1998).</li>
+          <li>Testing cost is included; demolition, landfill avoided and placing the base are not.</li>
+        </ul></div></details>
+      </section>
+    </div>
+  </div>
+
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

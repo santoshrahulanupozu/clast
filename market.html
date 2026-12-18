@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Find tested material · CLAST</title>
+<meta name="description" content="Tell CLAST what the aggregate is for. It ranks listed recycled concrete batches by the published limits and shows the lab results behind each one.">
+<link rel="icon" href="assets/brand/clast_mark_light.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/clast.css">
+<link rel="stylesheet" href="assets/routes.css">
+<link rel="stylesheet" href="assets/roles.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/routes.js" defer></script>
+<script src="assets/js/batches.js" defer></script>
+<script src="assets/js/market.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head wrap">
+    <nav class="role-switch" aria-label="Switch view">
+      <a href="contractor.html"><i data-icon="layers"></i>Contractor</a><a href="market.html" aria-current="page"><i data-icon="user"></i>Customer</a>
+    </nav>
+    <div class="eyebrow"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>For customers · find tested material</div>
+    <h1>Recycled aggregate, with the tests to prove it</h1>
+    <p class="lede">Say what the aggregate is for. CLAST ranks the listed batches against the published limits for that use and shows
+      the lab results behind every batch: what was tested, by whom, and what is still missing.</p>
+  </header>
+
+  <div class="wrap">
+
+    <form class="card need" id="need" onsubmit="return false" aria-label="What you need">
+      <div>
+        <span class="label" id="use-l">What it is for</span>
+        <div class="seg" id="use" role="group" aria-labelledby="use-l">
+          <button type="button" data-v="base">Road base</button><button type="button" data-v="concrete">New concrete</button><button type="button" data-v="fill">Engineered fill</button>
+        </div>
+        <div class="need-row conc" style="margin-top:16px">
+          <label class="field"><span class="label">Target strength</span><span><input class="numbox" id="n-t" type="number" min="1000" max="12000" step="250"><span class="unit">psi</span></span></label>
+          <label class="field"><span class="label">RCA share</span><span><input class="numbox" id="n-r" type="number" min="5" max="100" step="5"><span class="unit">%</span></span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field" style="margin:0"><span class="label">Quantity needed</span><span><input class="numbox" id="n-q" type="number" min="0" step="10"><span class="unit">t</span></span></label>
+      </div>
+      <div class="need-site">
+        <span class="label" id="site-l">On your project</span>
+        <div class="chips" id="site" role="group" aria-labelledby="site-l"></div>
+        <div class="hint" id="site-hint"></div>
+      </div>
+    </form>
+
+    <section aria-labelledby="h-res">
+      <div class="res-top"><h2 id="h-res">Matching batches</h2><span class="muted" id="res-sum"></span></div>
+      <div class="mlist" id="mlist" aria-live="polite"></div>
+      <div id="unfit"></div>
+    </section>
+
+    <section class="card yard" aria-labelledby="h-yard">
+      <div>
+        <div class="card-label">Supplier</div>
+        <h3 id="h-yard">Practice Yard A</h3>
+        <p class="muted" style="font-size:.92rem">Recycling yard in metro Atlanta. Its stock comes from the practice truck-scale dataset
+          (Step 4): about 85% graded aggregate base and 15% #57 stone.</p>
+        <p class="muted" style="font-size:.86rem;margin:0" id="asof"></p>
+      </div>
+      <div><div class="k">Recycled aggregate in stock, last 13 weeks</div><div id="spark" style="margin-top:8px"></div></div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

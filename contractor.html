@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contractor workspace · CLAST</title>
+<meta name="description" content="Log recycled concrete batches, add the lab results you already have, and see which reuse each batch qualifies for before you list it for customers.">
+<link rel="icon" href="assets/brand/clast_mark_light.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('clast-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/clast.css">
+<link rel="stylesheet" href="assets/routes.css">
+<link rel="stylesheet" href="assets/roles.css">
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/routes.js" defer></script>
+<script src="assets/js/batches.js" defer></script>
+<script src="assets/js/contractor.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head wrap">
+    <nav class="role-switch" aria-label="Switch view">
+      <a href="contractor.html" aria-current="page"><i data-icon="layers"></i>Contractor</a><a href="market.html"><i data-icon="user"></i>Customer</a>
+    </nav>
+    <div class="eyebrow"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>For contractors · batches and tests</div>
+    <h1>Your batches, tested and ready to sell</h1>
+    <p class="lede">Log each stockpile lot and add the lab results you already have. CLAST checks them against the published limits,
+      shows which reuse each batch qualifies for and which tests would move it up. List a batch and customers see the results behind it.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="ws-tools"><span id="store-note"></span><button type="button" class="link-btn" id="ws-reset">Restore practice batches</button></div>
+
+    <div class="ws-stats card" id="ws-stats" aria-label="Summary"></div>
+
+    <div class="ws">
+      <aside class="ws-list" aria-labelledby="h-bl">
+        <div class="bl-head"><h2 id="h-bl">Batches</h2><button type="button" class="btn sm" id="bl-new"><i data-icon="plus"></i>New batch</button></div>
+        <div class="bl" id="bl"></div>
+        <a class="bl-assess" href="assess.html"><i data-icon="sliders"></i><span><b>Start from Assess</b>Predict the strength first, then save it as a batch.</span></a>
+      </aside>
+      <section class="ws-detail" id="ws-detail" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>
